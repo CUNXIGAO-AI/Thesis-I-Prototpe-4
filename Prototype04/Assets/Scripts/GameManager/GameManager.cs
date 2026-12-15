@@ -54,6 +54,7 @@ public AnimationCurve cameraSideCurve = AnimationCurve.EaseInOut(0, 0, 1, 1);
 public float cameraSideLerpDuration = 1.5f;
 public float cameraDelay = 1f; // 延迟时间（秒）
 private static bool hasPlayedStartSFX = false; // 确保只播放一次开始音效
+private static bool hasWarmedShaders = false;
 private bool hasTextFadedOut = false; // 跟踪文本是否已经淡出
 
 
@@ -74,8 +75,11 @@ private bool hasTextFadedOut = false; // 跟踪文本是否已经淡出
 [SerializeField] private float fadeOutDuration = 0.5f;
 [SerializeField, Range(0f, 1f)] private float maxAlpha = 1f;
 [SerializeField]
-[Tooltip("游戏启动/重启后黑屏开始淡出的延迟时间")]
+[Tooltip("游戏启动/重启后黑屏开始淡出的最短时间")]
 private float fadeOutDelay = 1f;
+[Header("Shader 预热黑屏")]
+[Tooltip("由 GameLoadingScreen 显示 LOADING 进度，最多约 5 秒")]
+[SerializeField] private bool holdBlackUntilShadersSettle = true;
 
 [Header("手柄长按重启设置")]
 [Tooltip("长按手柄B键重启游戏的时间（秒）")]
@@ -137,16 +141,19 @@ private IEnumerator HandleSceneLoadBlackScreen()
         fadeUIBackgroundImage = GameObject.Find("Fade Blackscreen")?.GetComponent<UnityEngine.UI.Image>();
     }
     
-    if (fadeUIBackgroundImage != null)
-    {
-        Color c = fadeUIBackgroundImage.color;
-        c.a = maxAlpha; // 强制设为完全不透明
-        fadeUIBackgroundImage.color = c;
-        
-        // 使用统一的延迟时间
-        yield return new WaitForSeconds(fadeOutDelay);
-        StartCoroutine(FadeUIBackground(false)); // 淡出黑屏
-    }
+    if (fadeUIBackgroundImage == null)
+        yield break;
+
+    Color c = fadeUIBackgroundImage.color;
+    c.a = maxAlpha;
+    fadeUIBackgroundImage.color = c;
+
+    if (!hasWarmedShaders && holdBlackUntilShadersSettle)
+        yield return WaitForShaderWarmup();
+    else
+        yield return new WaitForSecondsRealtime(fadeOutDelay);
+
+    StartCoroutine(FadeUIBackground(false));
 }
 
     private IEnumerator ReinitializeReferences()
@@ -484,8 +491,43 @@ private IEnumerator HandleSceneLoadBlackScreen()
     
 private IEnumerator DelayedGameStartFadeOut()
 {
-    yield return new WaitForSeconds(fadeOutDelay);
+    if (fadeUIBackgroundImage != null)
+    {
+        Color c = fadeUIBackgroundImage.color;
+        c.a = maxAlpha;
+        fadeUIBackgroundImage.color = c;
+    }
+
+    if (!hasWarmedShaders && holdBlackUntilShadersSettle)
+        yield return WaitForShaderWarmup();
+    else
+        yield return new WaitForSecondsRealtime(fadeOutDelay);
+
     StartCoroutine(FadeUIBackground(false));
+}
+
+private IEnumerator WaitForShaderWarmup()
+{
+    if (hasWarmedShaders || !holdBlackUntilShadersSettle)
+    {
+        yield return new WaitForSecondsRealtime(fadeOutDelay);
+        yield break;
+    }
+
+    if (fadeUIBackgroundImage != null)
+    {
+        Color c = fadeUIBackgroundImage.color;
+        c.a = maxAlpha;
+        fadeUIBackgroundImage.color = c;
+    }
+
+    if (GameLoadingScreen.Instance == null)
+        GameLoadingScreen.Create(false);
+
+    while (GameLoadingScreen.IsCovering)
+        yield return null;
+
+    hasWarmedShaders = true;
 }
 
 void Update()

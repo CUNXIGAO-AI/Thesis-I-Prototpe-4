@@ -43,7 +43,7 @@ public class ForceSixteenNineAspect : MonoBehaviour
 #else
         bool locked = Screen.width == LockedWidth
             && Screen.height == LockedHeight
-            && Screen.fullScreenMode == FullScreenMode.ExclusiveFullScreen;
+            && Screen.fullScreenMode == FullScreenMode.FullScreenWindow;
         if (locked)
         {
             resolutionLockRequested = false;
@@ -52,7 +52,7 @@ public class ForceSixteenNineAspect : MonoBehaviour
 
         if (resolutionLockRequested) return;
         resolutionLockRequested = true;
-        Screen.SetResolution(LockedWidth, LockedHeight, FullScreenMode.ExclusiveFullScreen);
+        Screen.SetResolution(LockedWidth, LockedHeight, FullScreenMode.FullScreenWindow);
 #endif
     }
 
