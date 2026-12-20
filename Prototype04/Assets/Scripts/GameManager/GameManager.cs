@@ -23,9 +23,6 @@ public class GameManager : MonoBehaviour
     public float secondImageFadeDuration = 1f;  // 第二个image的fade持续时间
     private Coroutine secondImageFadeCoroutine;
     private Coroutine imageFadeCoroutine;
-        [Header("Auto Restart Settings")]
-    public float inactivityTimeThreshold = 10f;  // 默认设置为10秒，Inspector可改
-    private float inactivityTimer = 0f;
     [Header("Camera Initial View Settings")]
 [Range(-180f, 180f)] public float initialYaw = 0f;
 [Range(-89f, 89f)] public float initialPitch = 10f;
@@ -532,8 +529,6 @@ private IEnumerator WaitForShaderWarmup()
 
 void Update()
 {
-    HandleInactivityTimer();
-
     // 检测交互输入（键盘X键或手柄Interact按钮）
     // 只有在游戏尚未开始时才响应启动输入
     if (!UIManager.Instance.hasGameStarted && (Input.GetKeyDown(KeyCode.X) || Input.GetButtonDown("Interact")))
@@ -891,32 +886,6 @@ private IEnumerator FadeAndReloadScene()
         finalColor.a = targetAlpha;
         uiFadeImage.color = finalColor;
     }
-
-private void HandleInactivityTimer()
-{
-    // 检测键盘、鼠标和手柄输入
-    bool hasKeyboardMouseInput = Input.anyKey || Input.GetAxis("Mouse X") != 0 || Input.GetAxis("Mouse Y") != 0;
-    
-    // 检测手柄输入（摇杆和按钮）
-    bool hasGamepadInput = Mathf.Abs(Input.GetAxis("Horizontal")) > 0.1f || 
-                          Mathf.Abs(Input.GetAxis("Vertical")) > 0.1f ||
-                          Input.GetButtonDown("Interact");
-    
-    if (hasKeyboardMouseInput || hasGamepadInput)
-    {
-        inactivityTimer = 0f;
-    }
-    else
-    {
-        inactivityTimer += Time.deltaTime;
-
-        if (inactivityTimer >= inactivityTimeThreshold)
-        {
-            Debug.Log("GameManager: 超过时间未操作，自动重启场景");
-            RestartGame();
-        }
-    }
-}
 
     public void FadeOutSecondImage(float customDuration)
 {

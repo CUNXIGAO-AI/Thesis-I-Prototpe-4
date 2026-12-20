@@ -16414,7 +16414,6 @@ MonoBehaviour:
   framefadeDuration: 4
   secondUIFadeImage: {fileID: 1311183764}
   secondImageFadeDuration: 4
-  inactivityTimeThreshold: 1000
   initialYaw: 0
   initialPitch: -5
   previewCameraRotationInRuntime: 0
@@ -91798,7 +91797,7 @@ PrefabInstance:
     - target: {fileID: 5822021052285434015, guid: e44ab13838d29b745befda16f41d2ca0,
         type: 3}
       propertyPath: promptSettings.promptMessage
-      value: "a rusty cross \xB7x\xB7"
+      value: "\xB7x\xB7 save"
       objectReference: {fileID: 0}
     - target: {fileID: 5822021052285434015, guid: e44ab13838d29b745befda16f41d2ca0,
         type: 3}
@@ -102809,7 +102808,7 @@ PrefabInstance:
     - target: {fileID: 5822021052285434015, guid: e44ab13838d29b745befda16f41d2ca0,
         type: 3}
       propertyPath: promptSettings.promptMessage
-      value: "\xB7x\xB7"
+      value: "\xB7x\xB7 save"
       objectReference: {fileID: 0}
     - target: {fileID: 5822021052285434015, guid: e44ab13838d29b745befda16f41d2ca0,
         type: 3}
@@ -146263,7 +146262,7 @@ PrefabInstance:
     - target: {fileID: 5822021052285434015, guid: e44ab13838d29b745befda16f41d2ca0,
         type: 3}
       propertyPath: promptSettings.promptMessage
-      value: "\xB7x\xB7"
+      value: "\xB7x\xB7 save"
       objectReference: {fileID: 0}
     - target: {fileID: 5822021052285434015, guid: e44ab13838d29b745befda16f41d2ca0,
         type: 3}
@@ -205196,7 +205195,7 @@ PrefabInstance:
     - target: {fileID: 5822021052285434015, guid: e44ab13838d29b745befda16f41d2ca0,
         type: 3}
       propertyPath: promptSettings.promptMessage
-      value: "\xB7x\xB7"
+      value: "\xB7x\xB7 save"
       objectReference: {fileID: 0}
     - target: {fileID: 5822021052285434015, guid: e44ab13838d29b745befda16f41d2ca0,
         type: 3}

@@ -169,7 +169,7 @@ MonoBehaviour:
       m_PersistentCalls:
         m_Calls: []
   promptSettings:
-    promptMessage: Press X to Save
+    promptMessage: "\xB7x\xB7 save"
     promptFadeInDuration: 0.3
     promptFadeOutDuration: 0.3
     isPromptOnlyOneTime: 0

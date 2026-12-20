@@ -4916,7 +4916,6 @@ MonoBehaviour:
   framefadeDuration: 4
   secondUIFadeImage: {fileID: 1311183764}
   secondImageFadeDuration: 4
-  inactivityTimeThreshold: 1000
   initialYaw: 0
   initialPitch: -5
   previewCameraRotationInRuntime: 0
@@ -4979,6 +4978,7 @@ MonoBehaviour:
   fadeOutDuration: 1
   maxAlpha: 1
   fadeOutDelay: 1.5
+  holdBlackUntilShadersSettle: 1
 --- !u!64 &140111374
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -15255,7 +15255,7 @@ MonoBehaviour:
     invertFade: 0
     distanceFadeStart: 10000
     distanceFadeEnd: 10000
-    textureOffset: {x: -6667.374, y: -6667.374, z: -6667.374}
+    textureOffset: {x: -75089.35, y: -75089.35, z: -75089.35}
     falloffMode: 0
     maskMode: 1
     materialMask: {fileID: 2100000, guid: ea08c89eb603b6f4b9fc07633d54a76b, type: 2}
@@ -16997,7 +16997,7 @@ MonoBehaviour:
     invertFade: 0
     distanceFadeStart: 10000
     distanceFadeEnd: 10000
-    textureOffset: {x: -333.3687, y: -0, z: -333.3687}
+    textureOffset: {x: -3754.4675, y: -0, z: -3754.4675}
     falloffMode: 1
     maskMode: 0
     materialMask: {fileID: 0}
@@ -26842,7 +26842,7 @@ PrefabInstance:
     - target: {fileID: 5822021052285434015, guid: e44ab13838d29b745befda16f41d2ca0,
         type: 3}
       propertyPath: promptSettings.promptMessage
-      value: "a rusty cross \xB7x\xB7"
+      value: "\xB7x\xB7 save"
       objectReference: {fileID: 0}
     - target: {fileID: 5822021052285434015, guid: e44ab13838d29b745befda16f41d2ca0,
         type: 3}
@@ -30178,7 +30178,7 @@ PrefabInstance:
     - target: {fileID: 5822021052285434015, guid: e44ab13838d29b745befda16f41d2ca0,
         type: 3}
       propertyPath: promptSettings.promptMessage
-      value: "\xB7x\xB7"
+      value: "\xB7x\xB7 save"
       objectReference: {fileID: 0}
     - target: {fileID: 5822021052285434015, guid: e44ab13838d29b745befda16f41d2ca0,
         type: 3}
@@ -34327,7 +34327,7 @@ MonoBehaviour:
     invertFade: 0
     distanceFadeStart: 10000
     distanceFadeEnd: 10000
-    textureOffset: {x: -333.3687, y: -0, z: -333.3687}
+    textureOffset: {x: -3754.4675, y: -0, z: -3754.4675}
     falloffMode: 1
     maskMode: 0
     materialMask: {fileID: 0}
@@ -41972,7 +41972,7 @@ MonoBehaviour:
       m_PersistentCalls:
         m_Calls: []
   promptSettings:
-    promptMessage: "\xB7pick up the last water\xB7"
+    promptMessage: "\xB7e & y\xB7 pick up the last water"
     promptFadeInDuration: 0.3
     promptFadeOutDuration: 0.3
     isPromptOnlyOneTime: 1
@@ -43225,7 +43225,7 @@ PrefabInstance:
     - target: {fileID: 5822021052285434015, guid: e44ab13838d29b745befda16f41d2ca0,
         type: 3}
       propertyPath: promptSettings.promptMessage
-      value: "\xB7x\xB7"
+      value: "\xB7x\xB7 save"
       objectReference: {fileID: 0}
     - target: {fileID: 5822021052285434015, guid: e44ab13838d29b745befda16f41d2ca0,
         type: 3}
@@ -44135,7 +44135,7 @@ MonoBehaviour:
     invertFade: 0
     distanceFadeStart: 10000
     distanceFadeEnd: 10000
-    textureOffset: {x: -333.3687, y: -0, z: -333.3687}
+    textureOffset: {x: -3754.4675, y: -0, z: -3754.4675}
     falloffMode: 1
     maskMode: 0
     materialMask: {fileID: 0}
@@ -55435,7 +55435,7 @@ MonoBehaviour:
     invertFade: 0
     distanceFadeStart: 10000
     distanceFadeEnd: 10000
-    textureOffset: {x: -333.3687, y: -0, z: -333.3687}
+    textureOffset: {x: -3754.4675, y: -0, z: -3754.4675}
     falloffMode: 1
     maskMode: 0
     materialMask: {fileID: 0}
@@ -56610,7 +56610,7 @@ MonoBehaviour:
     invertFade: 0
     distanceFadeStart: 10000
     distanceFadeEnd: 10000
-    textureOffset: {x: -333.3687, y: -0, z: -333.3687}
+    textureOffset: {x: -3754.4675, y: -0, z: -3754.4675}
     falloffMode: 1
     maskMode: 0
     materialMask: {fileID: 0}
@@ -62028,7 +62028,7 @@ PrefabInstance:
     - target: {fileID: 5822021052285434015, guid: e44ab13838d29b745befda16f41d2ca0,
         type: 3}
       propertyPath: promptSettings.promptMessage
-      value: "\xB7x\xB7"
+      value: "\xB7x\xB7 save"
       objectReference: {fileID: 0}
     - target: {fileID: 5822021052285434015, guid: e44ab13838d29b745befda16f41d2ca0,
         type: 3}
@@ -120779,7 +120779,7 @@ MonoBehaviour:
   Damping: {x: 0.1, y: 0.2, z: 0.1}
   ShoulderOffset: {x: 0.5, y: 0, z: 0}
   VerticalArmLength: 0.4
-  CameraSide: 0.5
+  CameraSide: 1
   CameraDistance: 3
   CameraCollisionFilter:
     serializedVersion: 2
